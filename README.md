@@ -90,3 +90,17 @@ Coloca estos archivos dentro de `htdocs/almacen-local/`:
 - Conexión a BD mediante **PDO**.
 - Interfaz hecha con **Bootstrap 5 (CDN)**.
 - Las salidas se validan para no permitir stock negativo.
+
+## Prueba rápida en entorno virtual (sin XAMPP)
+
+Si quieres probar en un entorno de terminal/virtualización:
+
+1. Debes tener **PHP** y **MySQL/MariaDB** instalados.
+2. Importa `database.sql` en tu servidor MySQL.
+3. Ajusta `config.php` con host/usuario/contraseña según tu entorno.
+4. Levanta servidor PHP dentro de la carpeta del proyecto:
+   - `php -S 0.0.0.0:8000`
+5. Abre en navegador:
+   - `http://localhost:8000`
+
+> Nota: aunque puede ejecutarse así, el destino principal del proyecto sigue siendo XAMPP en red local.

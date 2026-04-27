@@ -15,6 +15,9 @@ $sql = "
     ORDER BY m.fecha DESC, m.id DESC
 ";
 $movimientos = $pdo->query($sql)->fetchAll();
+$tipoMensaje = (string) ($_GET['tipo'] ?? '');
+$mensaje = (string) ($_GET['mensaje'] ?? '');
+$claseMensaje = $tipoMensaje === 'ok' ? 'success' : ($tipoMensaje === 'error' ? 'danger' : 'secondary');
 ?>
 <!doctype html>
 <html lang="es">
@@ -36,6 +39,10 @@ $movimientos = $pdo->query($sql)->fetchAll();
 </nav>
 
 <main class="container pb-4">
+    <?php if ($mensaje !== '' && in_array($tipoMensaje, ['ok', 'error'], true)): ?>
+        <div class="alert alert-<?= escapar($claseMensaje) ?>" role="alert"><?= escapar($mensaje) ?></div>
+    <?php endif; ?>
+
     <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h1 class="h5 mb-0">Historial de movimientos</h1>

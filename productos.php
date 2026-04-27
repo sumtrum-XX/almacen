@@ -1,7 +1,10 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-$productos = $pdo->query("SELECT id, codigo, nombre, categoria, ubicacion FROM productos ORDER BY nombre ASC")->fetchAll();
+$productos = $pdo->query('SELECT id, codigo, nombre, categoria, ubicacion FROM productos ORDER BY nombre ASC')->fetchAll();
+$tipoMensaje = (string) ($_GET['tipo'] ?? '');
+$mensaje = (string) ($_GET['mensaje'] ?? '');
+$claseMensaje = $tipoMensaje === 'ok' ? 'success' : ($tipoMensaje === 'error' ? 'danger' : 'secondary');
 ?>
 <!doctype html>
 <html lang="es">
@@ -23,6 +26,10 @@ $productos = $pdo->query("SELECT id, codigo, nombre, categoria, ubicacion FROM p
 </nav>
 
 <main class="container pb-4">
+    <?php if ($mensaje !== '' && in_array($tipoMensaje, ['ok', 'error'], true)): ?>
+        <div class="alert alert-<?= escapar($claseMensaje) ?>" role="alert"><?= escapar($mensaje) ?></div>
+    <?php endif; ?>
+
     <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h1 class="h5 mb-0">Productos</h1>

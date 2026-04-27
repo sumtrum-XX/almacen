@@ -25,3 +25,14 @@ function escapar(string $valor): string
 {
     return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
 }
+
+function redirigir(string $archivo, string $tipo, string $mensaje): void
+{
+    $query = http_build_query([
+        'tipo' => $tipo,
+        'mensaje' => $mensaje,
+    ]);
+
+    header('Location: ' . $archivo . '?' . $query);
+    exit;
+}

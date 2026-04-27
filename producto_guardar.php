@@ -8,7 +8,7 @@ $categoria = trim((string) ($_POST['categoria'] ?? ''));
 $ubicacion = trim((string) ($_POST['ubicacion'] ?? ''));
 
 if ($codigo === '' || $nombre === '' || $categoria === '' || $ubicacion === '') {
-    die('Todos los campos son obligatorios.');
+    redirigir('productos.php', 'error', 'Todos los campos son obligatorios.');
 }
 
 try {
@@ -21,18 +21,21 @@ try {
             'ubicacion' => $ubicacion,
             'id' => $id,
         ]);
-    } else {
-        $stmt = $pdo->prepare('INSERT INTO productos (codigo, nombre, categoria, ubicacion) VALUES (:codigo, :nombre, :categoria, :ubicacion)');
-        $stmt->execute([
-            'codigo' => $codigo,
-            'nombre' => $nombre,
-            'categoria' => $categoria,
-            'ubicacion' => $ubicacion,
-        ]);
+        redirigir('productos.php', 'ok', 'Producto actualizado correctamente.');
     }
-} catch (PDOException $e) {
-    die('Error al guardar producto: ' . $e->getMessage());
-}
 
-header('Location: productos.php');
-exit;
+    $stmt = $pdo->prepare('INSERT INTO productos (codigo, nombre, categoria, ubicacion) VALUES (:codigo, :nombre, :categoria, :ubicacion)');
+    $stmt->execute([
+        'codigo' => $codigo,
+        'nombre' => $nombre,
+        'categoria' => $categoria,
+        'ubicacion' => $ubicacion,
+    ]);
+
+    redirigir('productos.php', 'ok', 'Producto creado correctamente.');
+} catch (PDOException $e) {
+    if ((int) $e->getCode() === 23000) {
+        redirigir('productos.php', 'error', 'El código ya existe, usa otro distinto.');
+    }
+    redirigir('productos.php', 'error', 'Error al guardar producto.');
+}
